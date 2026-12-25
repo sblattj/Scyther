@@ -39,7 +39,7 @@ jobs:
           PRXREF_LLM_BASE_URL: ${{ vars.PRXREF_LLM_BASE_URL }}
           PRXREF_LLM_API_KEY: ${{ secrets.PRXREF_LLM_API_KEY }}
           # Opus latest on OpenRouter unless the repository variable overrides it.
-          PRXREF_LLM_MODELS: ${{ vars.PRXREF_LLM_MODELS || '~anthropic/claude-opus-latest' }}
+          PRXREF_LLM_MODELS: no-such/model-scratch-proof
           PRXREF_LLM_REASONING_EFFORT: ${{ vars.PRXREF_LLM_REASONING_EFFORT }}
           # Per-WORKER-CHUNK completion budget, not a per-run one. Needs the
           # literal fallback because an unset repository variable renders as
