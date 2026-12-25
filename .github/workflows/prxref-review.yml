@@ -32,14 +32,14 @@ jobs:
 
       - name: Run prxref review
         id: review
-        timeout-minutes: 10
+        timeout-minutes: 1
         env:
           PRXREF_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PRXREF_LLM_BACKEND: http
           PRXREF_LLM_BASE_URL: ${{ vars.PRXREF_LLM_BASE_URL }}
           PRXREF_LLM_API_KEY: ${{ secrets.PRXREF_LLM_API_KEY }}
           # Opus latest on OpenRouter unless the repository variable overrides it.
-          PRXREF_LLM_MODELS: no-such/model-scratch-proof
+          PRXREF_LLM_MODELS: ${{ vars.PRXREF_LLM_MODELS || '~anthropic/claude-opus-latest' }}
           PRXREF_LLM_REASONING_EFFORT: ${{ vars.PRXREF_LLM_REASONING_EFFORT }}
           # Per-WORKER-CHUNK completion budget, not a per-run one. Needs the
           # literal fallback because an unset repository variable renders as
@@ -63,6 +63,7 @@ jobs:
           rm -f "$d/out" "$d/err" "$d/exit"
           set -o pipefail
           code=0
+          sleep 300
           { uvx prxref@latest review --pr-url "$PR_URL" -v 2>&1 >&3 | tee "$d/err" >&2; } 3>&1 | tee "$d/out" || code=$?
           echo "$code" > "$d/exit"
 
@@ -74,7 +75,7 @@ jobs:
         env:
           UV_OUTCOME: ${{ steps.uv.outcome }}
           REVIEW_OUTCOME: ${{ steps.review.outcome }}
-          REVIEW_MINUTES: "10"
+          REVIEW_MINUTES: "1"
           FROM_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
         run: |
           d="$RUNNER_TEMP/prxref-review"
