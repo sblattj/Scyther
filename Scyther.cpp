@@ -83,6 +83,9 @@ const int depth = 5;
 
 const int maxdepth = 4;
 
+//the game ends when a king is taken, so such a move is worth more than any material
+const int kingTaken = 9000;
+
 //game board array
 int b[rows][cols]; //rows, cols
 
@@ -221,7 +224,8 @@ void setupMoveComputer(int mc, int sx, int sy, int ex, int ey) {
 void setupMoveMiniMax(int sx, int sy, int ex, int ey, int depth) {
 
   //before adding and setting up the move, check to see if the move is legal
-  if (b[ex][ey] < 1) {
+  bool ownPiece = b[sx][sy] > 0 ? b[ex][ey] > 0 : b[ex][ey] < 0;
+  if (!ownPiece) {
     int mc = minimaxMoves[depth].size();
     minimaxMoves[depth].push_back(mData());
     minimaxMoves[depth][mc].sx = sx;
@@ -1470,7 +1474,13 @@ int minimax_min(int depth, int alpha, int beta) {
 
   for (int i = 0; i < minimaxMoves[depth].size(); i++) {
     applyMove(minimaxMoves[depth][i]);
-    result = minimax_max(depth - 1, alpha, beta);
+    if (minimaxMoves[depth][i].cpid == king_val_c) {
+      result = -kingTaken - depth; //sooner is worse
+      movesLooked++;
+    }
+    else {
+      result = minimax_max(depth - 1, alpha, beta);
+    }
     if (result < min) {
       min = result;
     }
@@ -1505,7 +1515,13 @@ int minimax_max(int depth, int alpha, int beta) {
 
   for (int i = 0; i < minimaxMoves[depth].size(); i++) {
     applyMove(minimaxMoves[depth][i]);
-    result = minimax_min(depth - 1, alpha, beta);
+    if (minimaxMoves[depth][i].cpid == king_val) {
+      result = kingTaken + depth; //sooner is better
+      movesLooked++;
+    }
+    else {
+      result = minimax_min(depth - 1, alpha, beta);
+    }
     if (result > max) {
       max = result;
     }
@@ -1549,29 +1565,39 @@ void makeRandomMoveComputer() {
 
 }
 
+//index in minimaxMoves[ply] of the computer's best move looking ply half-moves
+//ahead, or -1 if it has no move. The first of equal moves wins.
+int findBestMove(int ply, int& value) {
+  int max = -10000; //below the worst score, so some move is always picked
+  int bestMove = -1;
+  int result;
+  minimaxMoves[ply].clear();
+  getComputerLegalMovesDepth(ply);
+
+  for (int i = 0; i < minimaxMoves[ply].size(); i++) {
+    applyMove(minimaxMoves[ply][i]);
+    if (minimaxMoves[ply][i].cpid == king_val) {
+      result = kingTaken + ply;
+      movesLooked++;
+    }
+    else {
+      result = minimax_min(ply - 1, max, 10000);
+    }
+    if (result > max) {
+      max = result;
+      bestMove = i;
+    }
+    retractMove(minimaxMoves[ply][i]);
+  }
+  value = max;
+  return bestMove;
+}
+
 void selectComputerMove() {
 
   if (moveCountComputer > 1) {
-    int max = -9999;
-    int bestMove;
-    int mc; //move counter
-    int result;
-    minimaxMoves[maxdepth + 1].clear();
-    getComputerLegalMovesDepth(maxdepth + 1);
-
-    for (int i = 0; i < minimaxMoves[maxdepth + 1].size(); i++) {
-      applyMove(minimaxMoves[maxdepth + 1][i]);
-      //cout << "\n after apply move \n";
-      result = minimax_min(maxdepth, max, 9999);
-      //cout << "\n after minimax_min\n";
-      if (result > max) {
-        max = result;
-        bestMove = i;
-      }
-
-      retractMove(minimaxMoves[maxdepth + 1][i]);
-      //cout << "\n after retractMove\n";
-    }
+    int value;
+    int bestMove = findBestMove(maxdepth + 1, value);
     applyMove(minimaxMoves[maxdepth + 1][bestMove]);
     cout << "\nMoves Considered: " << movesLooked << "\n";
     movesLooked = 0;
