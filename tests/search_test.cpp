@@ -136,7 +136,7 @@ bool keepsItsKing() {
   return b[7][2] == king_val_c;
 }
 
-// Taking the human king wins at once, whatever else is on offer.
+// The computer takes the human king when it can.
 bool takesTheKing() {
   clearGame();
   b[7][0] = king_val_c;
@@ -188,7 +188,7 @@ int main() {
         if (plain > best) { best = plain; bestMove = i; }
         retractMove(root[i]);
       }
-      plainTotal += movesLooked;
+      if (root.size() > 1) plainTotal += movesLooked;
       movesLooked = 0;
 
       int expected[rows][cols];

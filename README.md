@@ -29,7 +29,7 @@ The game stops when its input ends.
 position, to check another implementation against this one. The input format is
 at the top of the file.
 
-    c++ -O2 -o probe tests/probe.cpp && ./probe < tests/probe_cases.txt
+    c++ -O2 -o /tmp/probe tests/probe.cpp && /tmp/probe < tests/probe_cases.txt
 # More Details
 
 ```

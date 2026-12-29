@@ -15,8 +15,10 @@
 //          material (king 6000, bishop, rook, knight 20, pawn 5; computer
 //          minus human) plus the number of moves the computer has in the
 //          position given. 9000 + d: the human king is taken, -9000 - d: the
-//          computer's (d = half-moves left, so sooner counts for more).
-//          9999: the human has no move, -9999: the computer has none.
+//          computer's (d = half-moves left, counting the capture, so sooner
+//          counts for more).
+//          9999: the human has no move, -9999: the computer has none (not at
+//          the last half-move, which gets the ordinary score).
 //   move:  the move picked, or "none" when there is no legal move
 #define main game_main
 #include "../Scyther.cpp"
