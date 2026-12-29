@@ -11,7 +11,12 @@
 // Output per position:
 //   moves: every legal move, in the game's order (row 1 to 8, column A to F,
 //          then by direction). The first of equally good moves is picked.
-//   value: the score of the position, higher is better for the computer
+//   value: the score of the position, higher is better for the computer:
+//          material (king 6000, bishop, rook, knight 20, pawn 5; computer
+//          minus human) plus the number of moves the computer has in the
+//          position given. 9000 + d: the human king is taken, -9000 - d: the
+//          computer's (d = half-moves left, so sooner counts for more).
+//          9999: the human has no move, -9999: the computer has none.
 //   move:  the move picked, or "none" when there is no legal move
 #define main game_main
 #include "../Scyther.cpp"

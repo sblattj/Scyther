@@ -89,7 +89,11 @@ bool playsOnlyMove() {
   makeHumanMove(1, 0, 2, 0);
   getComputerLegalMoves();
   if (moveCountComputer != 1) return false;
+  ostringstream said;
+  streambuf* out = cout.rdbuf(said.rdbuf());
   selectComputerMove();
+  cout.rdbuf(out);
+  if (said.str().find("Computer Makes Move") == string::npos) return false;
   return b[7][0] == 0 && b[7][1] == king_val_c && b[0][4] == king_val;
 }
 
@@ -199,9 +203,12 @@ int main() {
         for (int j = 0; j < cols; j++)
           if (expected[i][j] != b[i][j]) failures++;
       size_t at = quiet.str().find("Moves Considered: ");
-      if (at == string::npos) failures++;
-      else prunedTotal += stol(quiet.str().substr(at + 18));
-      positions++;
+      // an only move is played without a search
+      if (root.size() > 1) {
+        if (at == string::npos) failures++;
+        else prunedTotal += stol(quiet.str().substr(at + 18));
+        positions++;
+      }
     }
     cout.rdbuf(screen);
   }
