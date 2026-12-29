@@ -1045,12 +1045,12 @@ void getComputerLegalMoves() {
         }
 
         //SE capture
-        if (((i - 1) < rows) && ((j + 1) < cols) && (b[i-1][j+1] < 0)) {
+        if (((i - 1) >= 0) && ((j + 1) < cols) && (b[i-1][j+1] < 0)) {
           printMoveComputer(i, j, i - 1, j + 1, pawn_c);
         }
 
         //SW capture
-        if (((i - 1) < rows) && ((j - 1) >= 0) && (b[i-1][j-1] < 0)) {
+        if (((i - 1) >= 0) && ((j - 1) >= 0) && (b[i-1][j-1] < 0)) {
           printMoveComputer(i, j, i - 1, j - 1, pawn_c);
         }
         //--------------------------------------------------------------------
@@ -1242,12 +1242,12 @@ void getComputerLegalMovesDepth(int depth) {
         }
 
         //SE capture
-        if (((i - 1) < rows) && ((j + 1) < cols) && (b[i-1][j+1] < 0)) {
+        if (((i - 1) >= 0) && ((j + 1) < cols) && (b[i-1][j+1] < 0)) {
           setupMoveMiniMax(i, j, i - 1, j + 1, depth);
         }
 
         //SW capture
-        if (((i - 1) < rows) && ((j - 1) >= 0) && (b[i-1][j-1] < 0)) {
+        if (((i - 1) >= 0) && ((j - 1) >= 0) && (b[i-1][j-1] < 0)) {
           setupMoveMiniMax(i, j, i - 1, j - 1, depth);
         }
         //--------------------------------------------------------------------
