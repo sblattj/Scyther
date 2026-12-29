@@ -823,6 +823,10 @@ void getAndMakeHumanMove() {
     cin.clear();
     cin.ignore(256, '\n');
     cin >> sy >> sx >> ey >> ex;
+    if (cin.fail() && (cin.eof() || cin.bad())) { //no more input, stop the game
+      cout << endl;
+      exit(0);
+    }
 
     switch (sy) {
       case 'a': asy = 0; break;
