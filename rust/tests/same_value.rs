@@ -8,7 +8,7 @@
 use scyther::board::{Board, COMPUTER, HUMAN, KING};
 use scyther::search::{judge, Engine, WIN};
 
-/// A position with more lines than this is left out, and counted.
+/// More lines than this in one position fail the test: pick other positions.
 const TOO_MANY: u64 = 3_000_000;
 /// The same for a position whose captures are all played out.
 const TOO_MANY_CAPTURES: u64 = 100_000;
@@ -70,7 +70,9 @@ fn positions(step: usize) -> impl Iterator<Item = Board> {
     })
 }
 
-fn compare(step: usize, depth: usize) {
+/// Compares every `step`th position at `deepest`, then at each depth below it, so
+/// that the table is full of deeper looks at the very same positions.
+fn compare(step: usize, deepest: usize) {
     // both keep their table from one position to the next, as in a game; the
     // small one is always full
     let mut engines = [Engine::new(1 << 20), Engine::new(64)];
@@ -80,46 +82,44 @@ fn compare(step: usize, depth: usize) {
         too_many: TOO_MANY,
         looked: 0,
     };
-    let (mut count, mut skipped, mut different, mut plain_total, mut total) = (0, 0, 0, 0, 0);
+    let (mut count, mut different, mut lines, mut looked_at) = (0, 0, 0, 0);
     for mut board in positions(step) {
-        plain.looked = 0;
-        let Some(value) = plain.value(&mut board, depth, 0) else {
-            skipped += 1;
-            continue;
-        };
-        plain_total += plain.looked;
-        for engine in &mut engines {
-            let found = engine.search(&board, None, depth);
-            total += found.positions;
-            let worth = found.best.map(|m| {
-                if m.takes_king() {
-                    return WIN - 1;
+        for depth in (1..=deepest).rev() {
+            plain.looked = 0;
+            let value = plain.value(&mut board, depth, 0).expect("few enough lines");
+            lines += plain.looked;
+            for engine in &mut engines {
+                let found = engine.search(&board, None, depth);
+                looked_at += found.positions;
+                let worth = found.best.map(|m| {
+                    if m.takes_king() {
+                        return WIN - 1;
+                    }
+                    board.make(m);
+                    plain.looked = 0;
+                    let after = -plain.value(&mut board, depth - 1, 1).unwrap();
+                    board.undo(m);
+                    after
+                });
+                let same = found.value == value
+                    && worth.map_or(board.moves().is_empty(), |worth| worth == value);
+                if !same {
+                    println!(
+                        "different at depth {depth}: {board:?} plain {value} search {} {worth:?}",
+                        found.value
+                    );
+                    different += 1;
                 }
-                board.make(m);
-                plain.looked = 0;
-                let after = -plain.value(&mut board, depth - 1, 1).unwrap();
-                board.undo(m);
-                after
-            });
-            let same = found.value == value
-                && worth.map_or(board.moves().is_empty(), |worth| worth == value);
-            if !same {
-                println!(
-                    "different at depth {depth}: {board:?} plain {value} search {} {worth:?}",
-                    found.value
-                );
-                different += 1;
             }
         }
         count += 1;
     }
     println!(
-        "depth {depth}: {count} positions compared, {different} different, {skipped} too big; \
-         {plain_total} lines in plain minimax, {} positions in the search",
-        total / 2
+        "depth {deepest} to 1: {count} positions compared, {different} different; \
+         {lines} lines in plain minimax, {} positions in the search",
+        looked_at / 2
     );
     assert_eq!(different, 0);
-    assert_eq!(skipped, 0);
 }
 
 #[test]
@@ -151,22 +151,21 @@ fn depth_0() {
 }
 
 #[test]
-fn depth_1_and_2() {
-    compare(1, 1);
-    compare(3, 2);
+fn depth_2_to_1() {
+    compare(1, 2);
 }
 
 #[test]
-fn depth_3() {
-    compare(20, 3);
+fn depth_3_to_1() {
+    compare(8, 3);
 }
 
 #[test]
-fn depth_4() {
+fn depth_4_to_1() {
     compare(100, 4);
 }
 
 #[test]
-fn depth_5() {
+fn depth_5_to_1() {
     compare(500, 5);
 }

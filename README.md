@@ -63,6 +63,8 @@ They hold the Rust version to the C++ one and to plain minimax:
 - the same screen, byte for byte, in recorded games with good and bad input;
 - the same value as a search that looks at every line and remembers nothing.
 
+# More Details
+
 ```
 The initial position is:
 
