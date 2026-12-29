@@ -2,7 +2,7 @@
 // comes from the rules in Scyther.cpp.
 //
 //   c++ -O2 -o /tmp/freeze tests/freeze.cpp
-//   /tmp/freeze 60 12 1 > rust/tests/cases.txt     random games, engine games, seed
+//   /tmp/freeze 30 8 1 > rust/tests/cases.txt     random games, engine games, seed
 //
 // One position per line:
 //   side board counts | moves

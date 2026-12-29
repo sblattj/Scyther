@@ -6,7 +6,7 @@
 //! then the search above it.
 
 use scyther::board::{Board, COMPUTER, HUMAN, KING};
-use scyther::search::{judge, Engine, WIN};
+use scyther::search::{judge, Engine, SURE, WIN};
 
 /// More lines than this in one position fail the test: pick other positions.
 const TOO_MANY: u64 = 3_000_000;
@@ -70,9 +70,38 @@ fn positions(step: usize) -> impl Iterator<Item = Board> {
     })
 }
 
-/// Compares every `step`th position at `deepest`, then at each depth below it, so
+/// Both kings and one to three other pieces a side, anywhere. Most lines from
+/// here end in a win or a loss, which the frozen positions seldom reach.
+fn endgames(count: usize) -> impl Iterator<Item = Board> {
+    let mut seed = 1u64;
+    let mut pick = move |n: usize| {
+        seed = seed
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
+        (seed >> 33) as usize % n
+    };
+    std::iter::from_fn(move || {
+        let mut squares = ['-'; 48];
+        for side in ["kbrnp", "KBRNP"] {
+            for piece in 0..2 + pick(3) {
+                let square = loop {
+                    let square = pick(48);
+                    if squares[square] == '-' {
+                        break square;
+                    }
+                };
+                let kind = if piece == 0 { 0 } else { 1 + pick(4) };
+                squares[square] = side.as_bytes()[kind] as char;
+            }
+        }
+        Board::parse(&squares.iter().collect::<String>(), pick(2))
+    })
+    .take(count)
+}
+
+/// Compares every position at `deepest`, then at each depth below it, so
 /// that the table is full of deeper looks at the very same positions.
-fn compare(step: usize, deepest: usize) {
+fn compare(positions: impl Iterator<Item = Board>, deepest: usize) {
     // both keep their table from one position to the next, as in a game; the
     // small one is always full
     let mut engines = [Engine::new(1 << 20), Engine::new(64)];
@@ -82,12 +111,13 @@ fn compare(step: usize, deepest: usize) {
         too_many: TOO_MANY,
         looked: 0,
     };
-    let (mut count, mut different, mut lines, mut looked_at) = (0, 0, 0, 0);
-    for mut board in positions(step) {
+    let (mut count, mut different, mut lines, mut looked_at, mut decided) = (0, 0, 0, 0, 0);
+    for mut board in positions {
         for depth in (1..=deepest).rev() {
             plain.looked = 0;
             let value = plain.value(&mut board, depth, 0).expect("few enough lines");
             lines += plain.looked;
+            decided += usize::from(value.abs() >= SURE);
             for engine in &mut engines {
                 let found = engine.search(&board, None, depth);
                 looked_at += found.positions;
@@ -116,6 +146,7 @@ fn compare(step: usize, deepest: usize) {
     }
     println!(
         "depth {deepest} to 1: {count} positions compared, {different} different; \
+         {decided} of the values are wins or losses; \
          {lines} lines in plain minimax, {} positions in the search",
         looked_at / 2
     );
@@ -152,20 +183,41 @@ fn depth_0() {
 
 #[test]
 fn depth_2_to_1() {
-    compare(1, 2);
+    compare(positions(1), 2);
 }
 
 #[test]
 fn depth_3_to_1() {
-    compare(8, 3);
+    compare(positions(8), 3);
 }
 
 #[test]
 fn depth_4_to_1() {
-    compare(100, 4);
+    compare(positions(100), 4);
 }
 
 #[test]
 fn depth_5_to_1() {
-    compare(500, 5);
+    compare(positions(500), 5);
+}
+
+/// Plays on from each endgame, so that the table still holds the wins and losses
+/// seen from the moves before, counted from other positions, as in a game.
+fn played_on(start: Board) -> impl Iterator<Item = Board> {
+    let mut engine = Engine::new(1 << 12);
+    std::iter::successors(Some(start), move |board| {
+        let best = engine.search(board, None, 2).best?;
+        if best.takes_king() {
+            return None;
+        }
+        let mut next = board.clone();
+        next.make(best);
+        Some(next)
+    })
+    .take(6)
+}
+
+#[test]
+fn endgames_5_to_1() {
+    compare(endgames(100).flat_map(played_on), 5);
 }
