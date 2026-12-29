@@ -10,8 +10,38 @@ trap 'rm -rf "${tmp:?}"' EXIT
 "${CXX:-c++}" -O2 -o "$tmp/probe" tests/probe.cpp
 "$tmp/search_test"
 
+# Whole games from chosen positions have to end with the right message.
+sed -e 's/^void setup() {$/void test_setup(); void setup() {/' \
+  -e 's/^\( *\)setup();$/\1test_setup();/' Scyther.cpp >"$tmp/game.cpp"
+"${CXX:-c++}" -O2 -I "$tmp" -o "$tmp/game_end" tests/game_end.cpp
+# ends "what happens" "who moves first and the moves typed" "last message" rows 8..1
+ends() {
+  export SCYTHER_BOARD="$4$5$6$7$8$9${10}${11}"
+  (
+    ulimit -t 20
+    ulimit -f 2000
+    printf "$2" | "$tmp/game_end" >"$tmp/out"
+  ) || true
+  said=$(grep -E '^YOU (WIN|LOSE)$' "$tmp/out" | head -n 5 | tr '\n' ' ')
+  if [ "$said" != "$3 " ]; then
+    echo "FAIL: $1: wanted '$3', got '$said'"
+    failed=1
+  fi
+}
+failed=0
+ends "the computer leaves you no move" '0\n' 'YOU LOSE' \
+  -----K ------ ------ ------ ------ ------ --P--- k-----
+ends "the computer has no move" '0\n' 'YOU WIN' \
+  -----K ------ ------ ------ ------ ------ ------ k-----
+ends "you move first and are left no move" '1\nb1a1\n' 'YOU LOSE' \
+  -K---- ------ ------ R----- ------ ------ ------ -k----
+ends "you move first and the computer has no move" '1\nc1b1\n' 'YOU WIN' \
+  -----K ------ ------ ------ ------ ------ ------ --k---
+[ "$failed" = 0 ] || exit 1
+echo "OK: game end"
+
 # The probe still gives the recorded answers.
-"$tmp/probe" <tests/probe_cases.txt >"$tmp/probe.out"
+"$tmp/probe" <tests/probe_cases.txt >"$tmp/probe.out" || echo "probe crashed" >>"$tmp/probe.out"
 if ! cmp -s "$tmp/probe.out" tests/probe_expected.txt; then
   echo "FAIL: the probe answers changed"
   exit 1

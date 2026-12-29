@@ -1659,11 +1659,10 @@ int main() {
       getHumanLegalMoves();
       //printHumanLegalMoves();
       if (moveCount == 0) {
-        win = 1;
+        cout << "\nYOU LOSE\n";
+        break;
       }
-      else {
-        getAndMakeHumanMove();
-      }
+      getAndMakeHumanMove();
       if (win == -1) {
         printBoard();
         cout << "\nYOU WIN\n";
@@ -1678,6 +1677,10 @@ int main() {
       printBoard();
       getHumanLegalMoves();
       //printHumanLegalMoves();
+      if (moveCount == 0) {
+        cout << "\nYOU LOSE\n";
+        break;
+      }
       getAndMakeHumanMove();
       if (win == -1) {
         printBoard();
