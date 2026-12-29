@@ -68,6 +68,43 @@ They hold the Rust version to the C++ one and to plain minimax:
 - a search cut short by the clock still gives a best move of the last round it
   finished, or a better one, and leaves nothing wrong behind.
 
+## Matches against the C++ engine
+
+Both engines got the same time per move. Every opening is 2 to 7 random moves and
+was played twice, once from each side. The game has no draws.
+
+| time a move | games | Rust won | Rust lost | Rust looks ahead | C++ looks ahead |
+|---|---|---|---|---|---|
+| 10 ms | 400 | 363 | 37 | 6.2 | 5.4 |
+| 100 ms | 200 | 181 | 19 | 8.0 | 6.4 |
+| 1 second | 80 | 74 | 6 | 10.1 | 7.6 |
+
+"Looks ahead" is the average number of half-moves of the last finished round. Rust
+also plays captures out past that depth.
+
+- The C++ side is the search of `Scyther.cpp` with a clock around it
+  (`tests/engine.cpp`), one half-move deeper each round. The game itself always
+  looks 5 half-moves ahead. A round cut short by the clock is thrown away there,
+  while Rust can use a better move it already found.
+- At 100 ms Rust looked at 5.1 million positions a second and the C++ search made
+  15.4 million moves a second. These are not the same unit: a Rust position includes
+  finding its moves and playing captures out.
+- The matches ran on a computer that was busy with other work, so the depths and
+  speeds would be higher on a quiet one. The engines took turns and never thought
+  at the same time. The 1 second match was paused 20 times for other work, which
+  could only cut short a move of the Rust side.
+
+Play them again:
+
+```
+sh tests/build_engine.sh /tmp/cpp_engine
+cd rust
+cargo run --release --example versus -- /tmp/cpp_engine 100 100 2
+```
+
+The numbers are milliseconds a move, openings and the seed of the openings. The
+table used `10 200 1`, `100 100 2` and `1000 40 3`.
+
 # More Details
 
 ```
