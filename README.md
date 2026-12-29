@@ -2,13 +2,24 @@
 
 Morphe is a modified version of chess.
 
-Morphe Engine was built in C++.
+There are two versions here, with the same rules, screen and commands:
 
-# Play Morphe
+- **C++**: the original, in `Scyther.cpp`. It looks five half-moves ahead.
+- **Rust**: a newer and stronger engine, in `rust/`. It thinks for a set time a move.
+
+In both you type a move as `c3c4`.
+
+# Play the Rust version
+
+It needs [Rust](https://rustup.rs) 1.87 or later and nothing else.
 
 ```
-./Scyther.bin
+cd rust
+cargo run --release         # thinks for 1 second a move
+cargo run --release -- 5    # 5 seconds a move
 ```
+
+# Play the C++ version
 
 Build it from source on Mac or Linux:
 
@@ -16,6 +27,9 @@ Build it from source on Mac or Linux:
 c++ -O2 -o scyther Scyther.cpp
 ./scyther
 ```
+
+`./Scyther.bin` is a ready-made program for Intel Macs. A Mac with an Apple chip
+needs Rosetta to run it.
 
 Run the checks:
 
@@ -30,18 +44,8 @@ position, to check another implementation against this one. The input format is
 at the top of the file.
 
     c++ -O2 -o /tmp/probe tests/probe.cpp && /tmp/probe < tests/probe_cases.txt
-# The Rust version
 
-`rust/` holds the same game with a new engine. It needs [Rust](https://rustup.rs)
-1.87 or later and nothing else.
-
-```
-cd rust
-cargo run --release         # thinks for 1 second a move
-cargo run --release -- 5    # 5 seconds a move
-```
-
-The screen and the commands are those of the C++ game: type a move as `c3c4`.
+# How the Rust version works
 
 - `rust/RULES.md`: the rules, as the C++ code plays them.
 - `rust/src/board.rs`: the board and the move finder. Each set of pieces is one
