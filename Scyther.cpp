@@ -867,6 +867,9 @@ void getAndMakeHumanMove() {
 }
 
 void getComputerLegalMoves() {
+  cmoves.clear(); //only this turn's moves
+  moveCountComputer = 0;
+
   for (int i = 0; i < rows; i++) {
     for (int j = 0; j < cols; j++) {
 
@@ -1576,6 +1579,7 @@ void selectComputerMove() {
   }
   else if (moveCountComputer == 1) {
     applyMove(cmoves[0]);
+    printComputerMoveWithTranslation(cmoves[0]);
   }
   else {
     win = -1;
@@ -1620,6 +1624,11 @@ int main() {
         cout << "\nYOU LOSE\n";
         break;
       }
+      if (win == -1) {
+        printBoard();
+        cout << "\nYOU WIN\n";
+        break;
+      }
       printBoard();
       getHumanLegalMoves();
       //printHumanLegalMoves();
@@ -1657,6 +1666,11 @@ int main() {
       if (win == 1) {
         printBoard();
         cout << "\nYOU LOSE\n";
+        break;
+      }
+      if (win == -1) {
+        printBoard();
+        cout << "\nYOU WIN\n";
         break;
       }
     }
