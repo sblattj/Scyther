@@ -42,5 +42,5 @@ fn same_screen_as_the_cpp_version() {
         games += 1;
     }
     println!("{games} recorded games, all the same");
-    assert!(games >= 7);
+    assert!(games >= 11);
 }

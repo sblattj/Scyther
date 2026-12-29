@@ -1,0 +1,65 @@
+
+0: Computer goes first
+1: Human goes first
+8 - K - - - - 
+7 N B R R B N 
+6 - - P P - - 
+5 - - - - - - 
+4 - - - - - - 
+3 - - p p - - 
+2 n b r r b n 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+n A2B4
+b B2A3
+b E2F3
+n F2E4
+p C3C4
+p D3D4
+
+Input Move: 8 - K - - - - 
+7 N B R R B N 
+6 - - P P - - 
+5 - - - - - - 
+4 - - p - - - 
+3 - - - p - - 
+2 n b r r b n 
+1 - - - - k - 
+  A B C D E F
+P C6C5
+P D6D5
+N A7B5
+B B7A6
+B E7F6
+N F7E5
+K B8C8
+
+Moves Considered: 7155
+
+Computer Makes Move: C6C5
+Translation: D3D4
+
+8 - K - - - - 
+7 N B R R B N 
+6 - - - P - - 
+5 - - P - - - 
+4 - - p - - - 
+3 - - - p - - 
+2 n b r r b n 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+n A2B4
+n A2C3
+b B2C3
+b B2D4
+b B2E5
+b B2F6
+b B2A3
+r C2C3
+b E2F3
+n F2E4
+p D3D4
+
+Input Move: 

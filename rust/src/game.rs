@@ -14,11 +14,11 @@ pub fn play(
     let mut input = Input { source: input };
     write!(out, "\n0: Computer goes first\n1: Human goes first\n")?;
     out.flush()?;
-    let turn = match input.number()? {
-        // anything that is not a number counts as 0, as it always has
-        Read::Got(0) | Read::Wrong | Read::End => COMPUTER,
-        Read::Got(1) => HUMAN,
-        Read::Got(_) => return writeln!(out, "Invalid Input"),
+    // anything that is not a number counts as 0, as it always has
+    let turn = match input.number()?.value {
+        0 => COMPUTER,
+        1 => HUMAN,
+        _ => return writeln!(out, "Invalid Input"),
     };
     play_from(Board::start(turn), &mut input, &mut out, pick)
 }
@@ -104,25 +104,35 @@ fn ask_move(
         out.flush()?;
         input.skip_line()?;
         match input.typed_move()? {
-            Read::End => {
+            Typed::End => {
                 writeln!(out)?;
                 return Ok(None);
             }
-            Read::Got(name) => {
+            Typed::Move(name) => {
                 if let Some(&m) = moves.iter().find(|m| m.name() == name) {
                     return Ok(Some(m));
                 }
             }
-            Read::Wrong => {}
+            Typed::Wrong => {}
         }
         write!(out, "\nIllegal Move\n")?;
     }
 }
 
-enum Read<T> {
-    Got(T),
+enum Typed {
+    /// Two squares, legal or not.
+    Move(String),
     Wrong,
     End,
+}
+
+/// What reading a number from the input came to.
+struct Number {
+    /// 0 when it was not a number, the nearest `i32` when it was too big.
+    value: i32,
+    good: bool,
+    /// The input ended with it.
+    end: bool,
 }
 
 /// Reads the way the C++ game does: spaces and new lines before a letter or a
@@ -136,10 +146,12 @@ impl<R: BufRead> Input<R> {
         Ok(self.source.fill_buf()?.first().copied())
     }
 
+    /// Drops the rest of the line, or 256 characters of a longer one.
     fn skip_line(&mut self) -> io::Result<()> {
-        while let Some(c) = self.peek()? {
-            self.source.consume(1);
-            if c == b'\n' {
+        for _ in 0..256 {
+            let next = self.peek()?;
+            self.source.consume(usize::from(next.is_some()));
+            if matches!(next, None | Some(b'\n')) {
                 break;
             }
         }
@@ -156,42 +168,49 @@ impl<R: BufRead> Input<R> {
         Ok(None)
     }
 
-    fn number(&mut self) -> io::Result<Read<i32>> {
-        let mut text = String::new();
+    fn number(&mut self) -> io::Result<Number> {
         let mut next = self.skip_space()?;
-        while let Some(c) = next {
-            if !(c.is_ascii_digit() || text.is_empty() && (c == b'-' || c == b'+')) {
-                break;
-            }
-            // no answer needs more digits, and a long one must not fill the memory
-            if text.len() < 12 {
-                text.push(c as char);
-            }
+        let minus = next == Some(b'-');
+        if minus || next == Some(b'+') {
             self.source.consume(1);
             next = self.peek()?;
         }
-        Ok(match text.parse() {
-            Ok(number) => Read::Got(number),
-            Err(_) if next.is_none() && !text.ends_with(|c: char| c.is_ascii_digit()) => Read::End,
-            Err(_) => Read::Wrong,
+        let mut value = 0i64;
+        let mut digits = false;
+        while let Some(c @ b'0'..=b'9') = next {
+            digits = true;
+            let digit = i64::from(c - b'0');
+            // far past any i32, more digits change nothing
+            value = (value * 10 + digit).min(1 << 40);
+            self.source.consume(1);
+            next = self.peek()?;
+        }
+        if minus {
+            value = -value;
+        }
+        let near = value.clamp(i32::MIN.into(), i32::MAX.into());
+        Ok(Number {
+            value: near as i32,
+            good: digits && near == value,
+            end: next.is_none(),
         })
     }
 
     /// Two squares, as C3C4 or c3 c4.
-    fn typed_move(&mut self) -> io::Result<Read<String>> {
+    fn typed_move(&mut self) -> io::Result<Typed> {
         let mut name = String::new();
         for _ in 0..2 {
             let Some(letter) = self.skip_space()? else {
-                return Ok(Read::End);
+                return Ok(Typed::End);
             };
             self.source.consume(1);
-            match self.number()? {
-                Read::Got(row) => name += &format!("{}{row}", letter.to_ascii_uppercase() as char),
-                Read::Wrong => return Ok(Read::Wrong),
-                Read::End => return Ok(Read::End),
+            let row = self.number()?;
+            if !row.good {
+                return Ok(if row.end { Typed::End } else { Typed::Wrong });
             }
+            name += &format!("{}{}", letter.to_ascii_uppercase() as char, row.value);
         }
-        Ok(Read::Got(name))
+        Ok(Typed::Move(name))
     }
 }
 

@@ -4,6 +4,11 @@
 // tests/build_engine.sh, which makes timed.cpp: Scyther.cpp with a call to
 // tick() at the top of applyMove().
 //
+// Things to know when reading the results: a round cut short is thrown away, as
+// this search does not try the last best move first; it stops at 19 half-moves
+// even with time left; and it counts every move it makes, the capture of a king
+// too, where the Rust engine counts the positions it looks at.
+//
 // Input, repeated: "computer" or "human", milliseconds, 48 squares as in probe.cpp.
 // Output: the move, the last finished depth, positions looked at.
 #include <chrono>

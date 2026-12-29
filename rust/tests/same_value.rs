@@ -7,6 +7,7 @@
 
 use scyther::board::{Board, COMPUTER, HUMAN, KING};
 use scyther::search::{judge, Engine, SURE, WIN};
+use std::time::Duration;
 
 /// More lines than this in one position fail the test: pick other positions.
 const TOO_MANY: u64 = 3_000_000;
@@ -220,4 +221,33 @@ fn played_on(start: Board) -> impl Iterator<Item = Board> {
 #[test]
 fn endgames_5_to_1() {
     compare(endgames(100).flat_map(played_on), 5);
+}
+
+#[test]
+fn cut_short() {
+    let mut engine = Engine::new(1 << 12);
+    let mut plain = Plain {
+        engine: Engine::new(1),
+        engine_from: 0,
+        too_many: TOO_MANY,
+        looked: 0,
+    };
+    let mut cut = 0;
+    for (i, mut board) in positions(10).enumerate() {
+        // from no time at all to 2 ms, so that rounds stop anywhere
+        let time = Duration::from_micros(i as u64 % 21 * 100);
+        let found = engine.search(&board, Some(time), usize::MAX);
+        let moves = board.moves();
+        assert!(found.depth >= 1);
+        assert!(found.best.map_or(moves.is_empty(), |m| moves.contains(&m)));
+        cut += usize::from(found.value.abs() < SURE);
+        for depth in [3, 2, 1] {
+            plain.looked = 0;
+            let value = plain.value(&mut board, depth, 0).expect("few enough lines");
+            let found = engine.search(&board, None, depth);
+            assert_eq!(found.value, value, "depth {depth}: {board:?}");
+        }
+    }
+    println!("{cut} searches cut short, then the same value as plain minimax");
+    assert!(cut > 50);
 }

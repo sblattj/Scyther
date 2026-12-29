@@ -1,0 +1,21 @@
+
+0: Computer goes first
+1: Human goes first
+8 - K - - - - 
+7 N B R R B N 
+6 - - P P - - 
+5 - - - - - - 
+4 - - - - - - 
+3 - - p p - - 
+2 n b r r b n 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+n A2B4
+b B2A3
+b E2F3
+n F2E4
+p C3C4
+p D3D4
+
+Input Move: 

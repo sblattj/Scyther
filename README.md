@@ -33,7 +33,7 @@ at the top of the file.
 # The Rust version
 
 `rust/` holds the same game with a new engine. It needs [Rust](https://rustup.rs)
-and nothing else.
+1.87 or later and nothing else.
 
 ```
 cd rust
@@ -61,7 +61,12 @@ They hold the Rust version to the C++ one and to plain minimax:
 - the same legal moves in the same order, and the same number of lines of play 3 to
   6 half-moves deep, in 3169 positions written by `tests/freeze.cpp`;
 - the same screen, byte for byte, in recorded games with good and bad input;
-- the same value as a search that looks at every line and remembers nothing.
+- the same value as plain minimax, which looks at every line and remembers nothing,
+  1 to 5 half-moves deep. Where a line ends in the middle of captures, both play
+  the captures out with the same code; that part is checked on its own, to the end
+  in 1720 of the 3169 positions and three half-moves deep in the rest;
+- a search cut short by the clock still gives a legal move and leaves nothing
+  wrong behind.
 
 # More Details
 
@@ -88,7 +93,7 @@ The initial position is:
 
    The ordering of this morphe is Knight -> Rook -> Bishop -> Knight -> Rook -> Bishop ... etc
 
-   The computer only thinks about four moves deep, have fun and try to win! 
+   The computer in the C++ version only looks five half-moves ahead, have fun and try to win!
     
    If you want more of a challenge, remove showing where captures are.
 ```

@@ -160,7 +160,8 @@ impl Engine {
             if value.abs() >= WIN - depth as i32 {
                 break;
             }
-            self.deadline = time.map(|time| start + time);
+            // a time too long for the clock is no limit
+            self.deadline = time.and_then(|time| start.checked_add(time));
         }
         found.positions = self.positions;
         found
@@ -371,8 +372,8 @@ impl Engine {
             .copied()
     }
 
-    /// Of the two places for a position, the first keeps the deepest look of this
-    /// search and the second the latest.
+    /// Each position has two places. The first is for the deepest look of this
+    /// search; the second takes what is pushed out of it or was not deep enough.
     fn remember(&mut self, hash: u64, best: Option<Move>, value: i32, depth: usize, bound: Bound) {
         let (from, to) = best.map_or((0, 0), |m| (m.from, m.to));
         let new = Seen {
