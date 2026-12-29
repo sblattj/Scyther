@@ -1491,7 +1491,7 @@ int minimax_max(int depth) {
 
   for (int i = 0; i < minimaxMoves[depth].size(); i++) {
     applyMove(minimaxMoves[depth][i]);
-    result = minimax_max(depth - 1);
+    result = minimax_min(depth - 1);
     if (result > max) {
       max = result;
     }
