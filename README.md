@@ -24,6 +24,12 @@ sh tests/run.sh
 ```
 
 The game stops when its input ends.
+
+`tests/probe.cpp` prints the legal moves, the score and the chosen move for any
+position, to check another implementation against this one. The input format is
+at the top of the file.
+
+    c++ -O2 -o probe tests/probe.cpp && ./probe < tests/probe_cases.txt
 # More Details
 
 ```

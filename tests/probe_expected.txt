@@ -1,0 +1,12 @@
+moves: C6C5 D6D5 A7B5 B7A6 E7F6 F7E5 B8C8
+value: 7
+move: C6C5
+moves: E1D1 A2B4 B2A3 E2F3 F2E4 C3C4 D3D4
+value: 7
+move: E1D1
+moves: F7F6 B8C8
+value: -13
+move: B8C8
+moves:
+value: none
+move: none
