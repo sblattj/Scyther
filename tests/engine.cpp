@@ -65,6 +65,7 @@ int main() {
       }
     memcpy(b, kept, sizeof b);
     positions = 0;
+    movesLooked = 0;  // nothing here reads it, but it must not overflow
     mayStop = false;
     mData found = mData();
     int depth = 0;

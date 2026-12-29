@@ -66,6 +66,15 @@ fn text(board: &Board) -> String {
         .collect()
 }
 
+/// The same game with the board turned half way round and the sides swapped.
+fn mirror(text: &str) -> String {
+    let swap = |c: char| match c.is_ascii_uppercase() {
+        true => c.to_ascii_lowercase(),
+        false => c.to_ascii_uppercase(),
+    };
+    text.chars().rev().map(swap).collect()
+}
+
 #[derive(Default)]
 struct Tally {
     moves: u64,
@@ -136,7 +145,8 @@ fn main() {
 
     while used.len() < openings as usize {
         let first = opening(&mut seed);
-        if !used.insert((text(&first), first.turn)) {
+        let same = (mirror(&text(&first)), 1 - first.turn);
+        if used.contains(&same) || !used.insert((text(&first), first.turn)) {
             continue;
         }
         let mut won = 0;
@@ -195,4 +205,8 @@ fn main() {
     );
     rust_tally.print("Rust");
     cpp_tally.print("C++");
+    println!("The C++ side is the search of Scyther.cpp, one half-move deeper each round until");
+    println!("the time is up; the game itself always looks 5 ahead. The speeds are not the same");
+    println!("unit: C++ counts moves made, Rust positions looked at. Rust also plays captures");
+    println!("out past the depth shown.");
 }

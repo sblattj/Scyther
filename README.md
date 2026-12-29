@@ -65,8 +65,8 @@ They hold the Rust version to the C++ one and to plain minimax:
   1 to 5 half-moves deep. Where a line ends in the middle of captures, both play
   the captures out with the same code; that part is checked on its own, to the end
   in 1720 of the 3169 positions and three half-moves deep in the rest;
-- a search cut short by the clock still gives a legal move and leaves nothing
-  wrong behind.
+- a search cut short by the clock still gives a best move of the last round it
+  finished, or a better one, and leaves nothing wrong behind.
 
 # More Details
 
