@@ -1562,7 +1562,7 @@ void selectComputerMove() {
     printComputerMoveWithTranslation(minimaxMoves[maxdepth + 1][bestMove]);
   }
   else if (moveCountComputer == 1) {
-    applyMove(moves[0]);
+    applyMove(cmoves[0]);
   }
   else {
     win = -1;
