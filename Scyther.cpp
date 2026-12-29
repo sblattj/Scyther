@@ -1443,10 +1443,11 @@ int eval() {
 
 }
 
-int minimax_max(int depth); //PROTOTYPE
+int minimax_max(int depth, int alpha, int beta); //PROTOTYPE
 
 
-int minimax_min(int depth) {
+//alpha: the computer already has this much, beta: the human can hold it to this
+int minimax_min(int depth, int alpha, int beta) {
   int min = 9999;
   int result;
 
@@ -1466,16 +1467,22 @@ int minimax_min(int depth) {
 
   for (int i = 0; i < minimaxMoves[depth].size(); i++) {
     applyMove(minimaxMoves[depth][i]);
-    result = minimax_max(depth - 1);
+    result = minimax_max(depth - 1, alpha, beta);
     if (result < min) {
       min = result;
     }
     retractMove(minimaxMoves[depth][i]);
+    if (min <= alpha) {
+      break; //the computer will not pick this line
+    }
+    if (min < beta) {
+      beta = min;
+    }
   }
   return min;
 }
 
-int minimax_max(int depth) {
+int minimax_max(int depth, int alpha, int beta) {
   int max = -9999;
   int result;
 
@@ -1495,11 +1502,17 @@ int minimax_max(int depth) {
 
   for (int i = 0; i < minimaxMoves[depth].size(); i++) {
     applyMove(minimaxMoves[depth][i]);
-    result = minimax_min(depth - 1);
+    result = minimax_min(depth - 1, alpha, beta);
     if (result > max) {
       max = result;
     }
     retractMove(minimaxMoves[depth][i]);
+    if (max >= beta) {
+      break; //the human will not allow this line
+    }
+    if (max > alpha) {
+      alpha = max;
+    }
   }
   return max;
 }
@@ -1546,7 +1559,7 @@ void selectComputerMove() {
     for (int i = 0; i < minimaxMoves[maxdepth + 1].size(); i++) {
       applyMove(minimaxMoves[maxdepth + 1][i]);
       //cout << "\n after apply move \n";
-      result = minimax_min(maxdepth);
+      result = minimax_min(maxdepth, max, 9999);
       //cout << "\n after minimax_min\n";
       if (result > max) {
         max = result;
