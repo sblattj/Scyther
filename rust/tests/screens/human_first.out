@@ -1,0 +1,771 @@
+
+0: Computer goes first
+1: Human goes first
+8 - K - - - - 
+7 N B R R B N 
+6 - - P P - - 
+5 - - - - - - 
+4 - - - - - - 
+3 - - p p - - 
+2 n b r r b n 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+n A2B4
+b B2A3
+b E2F3
+n F2E4
+p C3C4
+p D3D4
+
+Input Move: 8 - K - - - - 
+7 N B R R B N 
+6 - - P P - - 
+5 - - - - - - 
+4 - - - - - - 
+3 - - p p - n 
+2 n b r r - n 
+1 - - - - k - 
+  A B C D E F
+P C6C5
+P D6D5
+N A7B5
+B B7A6
+B E7F6
+N F7E5
+K B8C8
+
+Moves Considered: 2623
+
+Computer Makes Move: C6C5
+Translation: D3D4
+
+8 - K - - - - 
+7 N B R R B N 
+6 - - - P - - 
+5 - - P - - - 
+4 - - - - - - 
+3 - - p p - n 
+2 n b r r - n 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+n A2B4
+b B2A3
+r D2E2
+n F2E4
+p C3C4
+p D3D4
+n F3D4
+n F3E5
+
+Input Move: 8 - K - - - - 
+7 N B R R B N 
+6 - - - P - - 
+5 - - P - - - 
+4 - - - - r - 
+3 - - p p - n 
+2 n b r r - - 
+1 - - - - k - 
+  A B C D E F
+P C5C4
+P D6D5
+N A7C6
+N A7B5
+B B7C6
+B B7D5
+B B7E4 Capture
+B B7A6
+R C7C6
+B E7F6
+N F7E5
+K B8C8
+
+Moves Considered: 15963
+
+Computer Makes Move: C5C4
+Translation: D4D5
+
+8 - K - - - - 
+7 N B R R B N 
+6 - - - P - - 
+5 - - - - - - 
+4 - - P - r - 
+3 - - p p - n 
+2 n b r r - - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+n A2B4
+b B2A3
+r D2E2
+r D2F2
+p D3D4
+p D3C4 Capture
+n F3D4
+n F3E5
+r E4E5
+r E4E6
+r E4E7 Capture
+r E4F4
+r E4D4
+r E4C4 Capture
+
+Input Move: 8 - K - - - - 
+7 N B R R B N 
+6 - - - P - - 
+5 - - - - - - 
+4 - r P - r - 
+3 - - p p - n 
+2 - b r r - - 
+1 - - - - k - 
+  A B C D E F
+P C4D3 Capture
+P D6D5
+N A7C6
+N A7B5
+B B7C6
+B B7D5
+B B7E4 Capture
+B B7A6
+R C7C6
+R C7C5
+B E7F6
+N F7E5
+K B8C8
+
+Moves Considered: 15885
+
+Computer Makes Move: C4D3
+Translation: D5C6
+
+8 - K - - - - 
+7 N B R R B N 
+6 - - - P - - 
+5 - - - - - - 
+4 - r - - r - 
+3 - - p P - n 
+2 - b r r - - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+b B2A3
+r D2D3 Capture
+r D2E2
+r D2F2
+p C3C4
+n F3D4
+n F3E5
+r B4B5
+r B4B6
+r B4B7 Capture
+r B4C4
+r B4D4
+r B4A4
+r E4E5
+r E4E6
+r E4E7 Capture
+r E4F4
+r E4D4
+r E4C4
+
+Input Move: 8 - K - - - - 
+7 N B R R B N 
+6 - - - P - - 
+5 - - - - - - 
+4 - r - - r - 
+3 - - p b - n 
+2 - b r - - - 
+1 - - - - k - 
+  A B C D E F
+P D6D5
+N A7C6
+N A7B5
+B B7C6
+B B7D5
+B B7E4 Capture
+B B7A6
+R C7C6
+R C7C5
+R C7C4
+R C7C3 Capture
+B E7F6
+N F7E5
+K B8C8
+
+Moves Considered: 24993
+
+Computer Makes Move: D6D5
+Translation: C3C4
+
+8 - K - - - - 
+7 N B R R B N 
+6 - - - - - - 
+5 - - - P - - 
+4 - r - - r - 
+3 - - p b - n 
+2 - b r - - - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+b B2A3
+r C2D2
+r C2E2
+r C2F2
+p C3C4
+b D3C4
+b D3B5
+b D3A6
+n F3D4
+n F3E5
+r B4B5
+r B4B6
+r B4B7 Capture
+r B4C4
+r B4D4
+r B4A4
+r E4E5
+r E4E6
+r E4E7 Capture
+r E4F4
+r E4D4
+r E4C4
+
+Input Move: 8 - K - - - - 
+7 N B R R B N 
+6 n - - - - - 
+5 - - - P - - 
+4 - r - - r - 
+3 - - p - - n 
+2 - b r - - - 
+1 - - - - k - 
+  A B C D E F
+P D5D4
+P D5E4 Capture
+N A7C6
+N A7B5
+B B7C6
+B B7A6 Capture
+R C7C6
+R C7C5
+R C7C4
+R C7C3 Capture
+R D7D6
+B E7F6
+B E7D6
+B E7C5
+B E7B4 Capture
+N F7E5
+N F7D6
+K B8C8
+
+Moves Considered: 89465
+
+Computer Makes Move: B8C8
+Translation: E1D1
+
+8 - - K - - - 
+7 N B R R B N 
+6 n - - - - - 
+5 - - - P - - 
+4 - r - - r - 
+3 - - p - - n 
+2 - b r - - - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+b B2A3
+r C2D2
+r C2E2
+r C2F2
+p C3C4
+n F3D4
+n F3E5
+r B4B5
+r B4B6
+r B4B7 Capture
+r B4C4
+r B4D4
+r B4A4
+r E4E5
+r E4E6
+r E4E7 Capture
+r E4F4
+r E4D4
+r E4C4
+n A6B8
+n A6C7 Capture
+
+Input Move: 8 - - K - - - 
+7 N B r R B N 
+6 - - - - - - 
+5 - - - P - - 
+4 - r - - r - 
+3 - - p - - n 
+2 - b r - - - 
+1 - - - - k - 
+  A B C D E F
+P D5D4
+P D5E4 Capture
+N A7C6
+N A7B5
+B B7C6
+B B7A6
+R D7D6
+R D7C7 Capture
+B E7F6
+B E7D6
+B E7C5
+B E7B4 Capture
+N F7E5
+N F7D6
+K C8D8
+
+Moves Considered: 77459
+
+Computer Makes Move: D7C7
+Translation: C2D2
+
+8 - - K - - - 
+7 N B B - B N 
+6 - - - - - - 
+5 - - - P - - 
+4 - r - - r - 
+3 - - p - - n 
+2 - b r - - - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+b B2A3
+r C2D2
+r C2E2
+r C2F2
+p C3C4
+n F3D4
+n F3E5
+r B4B5
+r B4B6
+r B4B7 Capture
+r B4C4
+r B4D4
+r B4A4
+r E4E5
+r E4E6
+r E4E7 Capture
+r E4F4
+r E4D4
+r E4C4
+
+Input Move: 8 - - K - - - 
+7 N b B - B N 
+6 - - - - - - 
+5 - - - P - - 
+4 - - - - r - 
+3 - - p - - n 
+2 - b r - - - 
+1 - - - - k - 
+  A B C D E F
+P D5D4
+P D5E4 Capture
+N A7C6
+N A7B5
+B C7D6
+B C7E5
+B C7F4
+B C7B6
+B C7A5
+B E7F6
+B E7D6
+B E7C5
+B E7B4
+B E7A3
+N F7E5
+N F7D6
+K C8D8
+
+Moves Considered: 47663
+
+Computer Makes Move: C8D8
+Translation: D1C1
+
+8 - - - K - - 
+7 N b B - B N 
+6 - - - - - - 
+5 - - - P - - 
+4 - - - - r - 
+3 - - p - - n 
+2 - b r - - - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+b B2A3
+r C2D2
+r C2E2
+r C2F2
+p C3C4
+n F3D4
+n F3E5
+r E4E5
+r E4E6
+r E4E7 Capture
+r E4F4
+r E4D4
+r E4C4
+r E4B4
+r E4A4
+b B7C8
+b B7A8
+b B7D5 Capture
+
+Input Move: 8 - - - K - - 
+7 N b B - b N 
+6 - - - - - - 
+5 - - - P - - 
+4 - - - - - - 
+3 - - p - - n 
+2 - b r - - - 
+1 - - - - k - 
+  A B C D E F
+P D5D4
+N A7C6
+N A7B5
+B C7D6
+B C7E5
+B C7F4
+B C7B6
+B C7A5
+N F7E5
+N F7D6
+K D8E8
+
+Moves Considered: 22064
+
+Computer Makes Move: D8E8
+Translation: C1B1
+
+8 - - - - K - 
+7 N b B - b N 
+6 - - - - - - 
+5 - - - P - - 
+4 - - - - - - 
+3 - - p - - n 
+2 - b r - - - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+b B2A3
+r C2D2
+r C2E2
+r C2F2
+p C3C4
+n F3D4
+n F3E5
+b B7C8
+b B7A8
+b B7D5 Capture
+b E7F8
+b E7D8
+
+Input Move: 8 - - - - K - 
+7 N - B - b N 
+6 - - - - - - 
+5 - - - n - - 
+4 - - - - - - 
+3 - - p - - n 
+2 - b r - - - 
+1 - - - - k - 
+  A B C D E F
+N A7C6
+N A7B5
+B C7D6
+B C7E5
+B C7F4
+B C7B6
+B C7A5
+N F7E5
+N F7D6
+K E8F8
+
+Moves Considered: 9128
+
+Computer Makes Move: A7C6
+Translation: F2D3
+
+8 - - - - K - 
+7 - - B - b N 
+6 - - R - - - 
+5 - - - n - - 
+4 - - - - - - 
+3 - - p - - n 
+2 - b r - - - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+b B2A3
+r C2D2
+r C2E2
+r C2F2
+p C3C4
+n F3D4
+n F3E5
+n D5F6
+n D5B6
+n D5C7 Capture
+b E7F8
+b E7D8
+
+Input Move: 8 - - - - K - 
+7 - - B - b N 
+6 - - R - - - 
+5 - - - n - - 
+4 - - - - - - 
+3 - - p - - n 
+2 - b - - b - 
+1 - - - - k - 
+  A B C D E F
+R C6D6
+R C6E6
+R C6F6
+R C6C5
+R C6C4
+R C6C3 Capture
+R C6B6
+R C6A6
+B C7D6
+B C7E5
+B C7F4
+B C7B6
+B C7A5
+N F7E5
+N F7D6
+K E8F8
+
+Moves Considered: 18492
+
+Computer Makes Move: C6D6
+Translation: D3C3
+
+8 - - - - K - 
+7 - - B - b N 
+6 - - - B - - 
+5 - - - n - - 
+4 - - - - - - 
+3 - - p - - n 
+2 - b - - b - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+b B2A3
+b E2D3
+b E2C4
+b E2B5
+b E2A6
+p C3C4
+n F3D4
+n F3E5
+n D5F6
+n D5B6
+n D5C7 Capture
+b E7F8
+b E7D8
+b E7D6 Capture
+
+Input Move: 8 - - - - K - 
+7 - - B - b N 
+6 - - - B - - 
+5 - - - n - - 
+4 - - p - - - 
+3 - - - - - n 
+2 - b - - b - 
+1 - - - - k - 
+  A B C D E F
+B D6E7 Capture
+B D6E5
+B D6F4
+B D6C5
+B D6B4
+B D6A3
+B C7B6
+B C7A5
+N F7E5
+K E8F8
+
+Moves Considered: 7213
+
+Computer Makes Move: F7E5
+Translation: A2B4
+
+8 - - - - K - 
+7 - - B - b - 
+6 - - - B - - 
+5 - - - n R - 
+4 - - p - - - 
+3 - - - - - n 
+2 - b - - b - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+b B2C3
+b B2D4
+b B2E5 Capture
+b B2A3
+b E2D3
+n F3D4
+n F3E5 Capture
+p C4C5
+n D5F6
+n D5B6
+n D5C7 Capture
+b E7F8
+b E7D8
+b E7D6 Capture
+
+Input Move: 8 - - - - K - 
+7 - - B - b - 
+6 - - - B - - 
+5 - - - n r - 
+4 - - p - - - 
+3 - - - - - - 
+2 - b - - b - 
+1 - - - - k - 
+  A B C D E F
+B D6E7 Capture
+B D6E5 Capture
+B D6C5
+B D6B4
+B D6A3
+B C7B6
+B C7A5
+K E8F8
+
+Moves Considered: 6456
+
+Computer Makes Move: D6E5
+Translation: C3B4
+
+8 - - - - K - 
+7 - - B - b - 
+6 - - - - - - 
+5 - - - n N - 
+4 - - p - - - 
+3 - - - - - - 
+2 - b - - b - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+b B2C3
+b B2D4
+b B2E5 Capture
+b B2A3
+b E2F3
+b E2D3
+p C4C5
+n D5F6
+n D5B6
+n D5C7 Capture
+b E7F8
+b E7D8
+
+Input Move: 8 - - - - K - 
+7 - - r - b - 
+6 - - - - - - 
+5 - - - - N - 
+4 - - p - - - 
+3 - - - - - - 
+2 - b - - b - 
+1 - - - - k - 
+  A B C D E F
+N E5F3
+N E5D3
+N E5C4 Capture
+K E8F8
+
+Moves Considered: 891
+
+Computer Makes Move: E5F3
+Translation: B4A6
+
+8 - - - - K - 
+7 - - r - b - 
+6 - - - - - - 
+5 - - - - - - 
+4 - - p - - - 
+3 - - - - - R 
+2 - b - - b - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+b B2C3
+b B2D4
+b B2E5
+b B2F6
+b B2A3
+b E2F3 Capture
+b E2D3
+p C4C5
+r C7C8
+r C7D7
+r C7B7
+r C7A7
+b E7F8
+b E7D8
+
+Input Move: 8 - - - - K - 
+7 - - r - b - 
+6 - - - - - - 
+5 - - - - - - 
+4 - - p - - - 
+3 - - - - - n 
+2 - b - - - - 
+1 - - - - k - 
+  A B C D E F
+K E8F8
+
+Computer Makes Move: E8F8
+Translation: B1A1
+
+8 - - - - - K 
+7 - - r - b - 
+6 - - - - - - 
+5 - - - - - - 
+4 - - p - - - 
+3 - - - - - n 
+2 - b - - - - 
+1 - - - - k - 
+  A B C D E F
+k E1D1
+b B2C3
+b B2D4
+b B2E5
+b B2F6
+b B2A3
+n F3D4
+n F3E5
+p C4C5
+r C7C8
+r C7D7
+r C7B7
+r C7A7
+b E7F8 Capture
+b E7D8
+
+Input Move: 8 - - - - - K 
+7 - - r - b - 
+6 - - - - - - 
+5 - - - - - - 
+4 - - p - - - 
+3 - - - - - n 
+2 - b - - - - 
+1 - - - k - - 
+  A B C D E F
+8 - - - - - K 
+7 - - r - b - 
+6 - - - - - - 
+5 - - - - - - 
+4 - - p - - - 
+3 - - - - - n 
+2 - b - - - - 
+1 - - - k - - 
+  A B C D E F
+
+YOU WIN
