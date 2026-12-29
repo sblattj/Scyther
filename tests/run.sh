@@ -8,17 +8,24 @@ trap 'rm -rf "${tmp:?}"' EXIT
 "${CXX:-c++}" -O2 -o "$tmp/scyther" Scyther.cpp
 "$tmp/search_test"
 
-# When input ends the game has to stop. head cuts off a game that loops.
-for first in 0 1; do
-  lines=$(printf '%s\n' "$first" | "$tmp/scyther" | head -n 500 | wc -l)
-  if [ "$lines" -ge 500 ]; then
-    echo "FAIL: the game did not stop at end of input"
+# When input ends the game has to stop, and stop cleanly. The limits on CPU
+# seconds and file size end a game that loops.
+play() {
+  (
+    ulimit -t 20
+    ulimit -f 2000
+    printf "$1" | "$tmp/scyther" >"$tmp/out"
+  )
+}
+for input in '0\n' '1\n' '1\nc3c4'; do
+  if ! play "$input"; then
+    echo "FAIL: the game did not stop cleanly at end of input"
     exit 1
   fi
 done
 
-# A last move with no newline after it is still played.
-if ! printf '1\nc3c4' | "$tmp/scyther" | head -n 500 | grep -q 'Computer Makes Move'; then
+# The last input above is a move with no newline after it. It is still played.
+if ! grep -q 'Computer Makes Move' "$tmp/out"; then
   echo "FAIL: the last move was dropped"
   exit 1
 fi

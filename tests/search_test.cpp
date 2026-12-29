@@ -51,6 +51,25 @@ bool pawnOnLastRow() {
   return false;
 }
 
+// With a single legal move the computer has to play it. A game does not get
+// here today, because the list of computer moves is never cleared.
+bool playsOnlyMove() {
+  for (int i = 0; i < rows; i++)
+    for (int j = 0; j < cols; j++) b[i][j] = 0;
+  b[7][0] = king_val_c;
+  b[0][4] = king_val;
+  b[1][0] = pawn_val;
+  moves.clear(); cmoves.clear();
+  moveCount = moveCountComputer = 0;
+  win = -2;
+  getHumanLegalMoves();
+  makeHumanMove(1, 0, 2, 0);
+  getComputerLegalMoves();
+  if (moveCountComputer != 1) return false;
+  selectComputerMove();
+  return b[7][0] == 0 && b[7][1] == king_val_c && b[0][4] == king_val;
+}
+
 int main() {
   streambuf* screen = cout.rdbuf();
   ostringstream quiet;
@@ -111,6 +130,14 @@ int main() {
       positions++;
     }
     cout.rdbuf(screen);
+  }
+
+  cout.rdbuf(quiet.rdbuf());
+  bool onlyMove = playsOnlyMove();
+  cout.rdbuf(screen);
+  if (!onlyMove) {
+    cout << "FAIL: the only legal move was not played\n";
+    return 1;
   }
 
   cout << "positions compared: " << positions
