@@ -9,6 +9,21 @@ Morphe Engine was built in C++.
 ```
 ./Scyther.bin
 ```
+
+Build it from source on Mac or Linux:
+
+```
+c++ -O2 -o scyther Scyther.cpp
+./scyther
+```
+
+Run the checks:
+
+```
+sh tests/run.sh
+```
+
+The game stops when its input ends.
 # More Details
 
 ```
