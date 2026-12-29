@@ -374,6 +374,7 @@ impl Engine {
 
     /// Each position has two places. The first is for the deepest look of this
     /// search; the second takes what is pushed out of it or was not deep enough.
+    /// A new look at the position in the first place always replaces the old one.
     fn remember(&mut self, hash: u64, best: Option<Move>, value: i32, depth: usize, bound: Bound) {
         let (from, to) = best.map_or((0, 0), |m| (m.from, m.to));
         let new = Seen {

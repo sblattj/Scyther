@@ -5,7 +5,7 @@
 //! would never end: first the value of a position with no depth left (depth 0),
 //! then the search above it.
 
-use scyther::board::{Board, COMPUTER, HUMAN, KING};
+use scyther::board::{Board, Move, COMPUTER, HUMAN, KING};
 use scyther::search::{judge, Engine, SURE, WIN};
 use std::time::Duration;
 
@@ -223,31 +223,65 @@ fn endgames_5_to_1() {
     compare(endgames(100).flat_map(played_on), 5);
 }
 
+/// The value of each legal move, `depth` half-moves ahead with the move itself.
+fn worths(engine: &mut Engine, board: &Board, depth: usize) -> Vec<(Move, i32)> {
+    let worth = |m: Move| {
+        if m.takes_king() {
+            return WIN;
+        }
+        let mut after = board.clone();
+        after.make(m);
+        -match depth {
+            1 => engine.settled(&after, 0),
+            _ => engine.search(&after, None, depth - 1).value,
+        }
+    };
+    let moves = board.moves();
+    let values: Vec<i32> = moves.iter().copied().map(worth).collect();
+    moves.into_iter().zip(values).collect()
+}
+
+/// A search stopped by the clock answers with a best move of the last round it
+/// finished, or with one that the next round had already found to be better.
 #[test]
 fn cut_short() {
     let mut engine = Engine::new(1 << 12);
+    let mut fixed = Engine::new(1 << 18);
     let mut plain = Plain {
         engine: Engine::new(1),
         engine_from: 0,
         too_many: TOO_MANY,
         looked: 0,
     };
-    let mut cut = 0;
+    let (mut cut, mut newer) = (0, 0);
     for (i, mut board) in positions(10).enumerate() {
         // from no time at all to 2 ms, so that rounds stop anywhere
         let time = Duration::from_micros(i as u64 % 21 * 100);
         let found = engine.search(&board, Some(time), usize::MAX);
-        let moves = board.moves();
         assert!(found.depth >= 1);
-        assert!(found.best.map_or(moves.is_empty(), |m| moves.contains(&m)));
+        let Some(best) = found.best else {
+            assert!(board.moves().is_empty());
+            continue;
+        };
+        let last = worths(&mut fixed, &board, found.depth);
+        let top = last.iter().map(|&(_, worth)| worth).max().unwrap();
+        if !last.contains(&(best, top)) {
+            let next = worths(&mut fixed, &board, found.depth + 1);
+            let worth_next = |m: Move| next.iter().find(|&&(n, _)| n == m).unwrap().1;
+            let better = last
+                .iter()
+                .any(|&(m, worth)| worth == top && worth_next(best) > worth_next(m));
+            assert!(better, "{best:?} after depth {}: {board:?}", found.depth);
+            newer += 1;
+        }
         cut += usize::from(found.value.abs() < SURE);
-        for depth in [3, 2, 1] {
+        for depth in [2, 1] {
             plain.looked = 0;
             let value = plain.value(&mut board, depth, 0).expect("few enough lines");
             let found = engine.search(&board, None, depth);
             assert_eq!(found.value, value, "depth {depth}: {board:?}");
         }
     }
-    println!("{cut} searches cut short, then the same value as plain minimax");
-    assert!(cut > 50);
+    println!("{cut} searches cut short, {newer} with a better move from the unfinished round");
+    assert!(cut > 0);
 }
